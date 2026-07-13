@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06264d">
+  <meta name="description" content="Sorteos solidarios de Fundación Utopía. Participa, gana y transforma vidas.">
+  <title>Sorteos Utopía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Sorteos Utopía">
+      <img src="assets/logo-utopia.png" alt="Fundación Utopía">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Abrir menú</span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="#inicio">Inicio</a>
+      <a href="#sorteo">Sorteo</a>
+      <a href="#como-participar">Cómo participar</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#ganadores">Ganadores</a>
+      <a href="#transparencia">Transparencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a class="admin-link" href="admin.html">Administración</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="status-badge"><span class="pulse"></span> SORTEO ACTIVO</span>
+          <p class="eyebrow">Fundación Utopía presenta</p>
+          <h1>¡Participa, gana y <span>transforma vidas!</span></h1>
+          <p class="hero-description">
+            Cada número que adquieres ayuda a financiar programas educativos,
+            sociales y comunitarios de Fundación Utopía.
+          </p>
+
+          <div class="hero-details">
+            <div class="detail-card">
+              <span class="detail-icon">📅</span>
+              <div>
+                <small>Fecha del sorteo</small>
+                <strong id="drawDateLabel">30 AGO 2026</strong>
+                <span id="drawTimeLabel">20:00 HRS</span>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-icon">🎟️</span>
+              <div>
+                <small>Precio por número</small>
+                <strong id="priceLabel">10 Bs</strong>
+                <span>Participación individual</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="primary-cta" id="openParticipation">
+            Participar ahora <span>→</span>
+          </button>
+        </div>
+
+        <div class="prize-stage" id="sorteo">
+          <p class="prize-kicker">Premio principal</p>
+          <h2 id="prizeTitle">Premio sorpresa Utopía</h2>
+          <div class="prize-visual" aria-label="Premio principal">
+            <div class="stage-ring"></div>
+            <div class="trophy">🏆</div>
+            <div class="stage-brand">UTOPÍA</div>
+          </div>
+          <p class="prize-note" id="prizeDescription">
+            Un gran premio para ti y nuevas oportunidades para muchas personas.
+          </p>
+        </div>
+
+        <aside class="countdown-card">
+          <span>Sorteo en</span>
+          <div class="countdown-unit"><strong id="days">00</strong><small>Días</small></div>
+          <div class="countdown-unit"><strong id="hours">00</strong><small>Horas</small></div>
+          <div class="countdown-unit"><strong id="minutes">00</strong><small>Minutos</small></div>
+          <div class="countdown-unit"><strong id="seconds">00</strong><small>Segundos</small></div>
+        </aside>
+      </div>
+
+      <div class="number-ticker" aria-label="Números girando continuamente">
+        <div class="ticker-label">
+          <span class="spin-icon">⟳</span>
+          <strong>Números</strong>
+          <span>girando</span>
+        </div>
+        <div class="ticker-window">
+          <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <article class="stat-card">
+        <span class="stat-icon">👥</span>
+        <div><small>Números totales</small><strong id="totalNumbers">5.000</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">✅</span>
+        <div><small>Números vendidos</small><strong id="soldNumbers">2.875</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-progress-wrap">
+          <small>Porcentaje vendido</small>
+          <strong id="soldPercent">57%</strong>
+          <div class="progress"><span id="soldProgress"></span></div>
+        </div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">🎫</span>
+        <div><small>Números disponibles</small><strong id="availableNumbers">2.125</strong></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="info-card project-card" id="proyectos">
+        <span class="section-tag">Impacto</span>
+        <h2>¿A dónde va tu aporte?</h2>
+        <div class="project-photo" role="img" aria-label="Programas educativos de Fundación Utopía">
+          <span>📚</span>
+        </div>
+        <p>
+          Tu participación ayuda a financiar becas, talleres, capacitación y
+          programas educativos para niños, jóvenes y comunidades.
+        </p>
+        <a href="#transparencia" class="secondary-link">Conocer nuestros proyectos →</a>
+      </article>
+
+      <article class="info-card participation-card" id="como-participar">
+        <span class="section-tag">Proceso sencillo</span>
+        <h2>Cómo participar</h2>
+        <div class="steps">
+          <div class="step">
+            <span>1</span>
+            <strong>Elige</strong>
+            <p>Selecciona uno o más números disponibles.</p>
+          </div>
+          <div class="step">
+            <span>2</span>
+            <strong>Regístrate</strong>
+            <p>Completa tus datos de participación.</p>
+          </div>
+          <div class="step">
+            <span>3</span>
+            <strong>Realiza tu pago</strong>
+            <p>Paga mediante QR, transferencia o el método habilitado.</p>
+          </div>
+          <div class="step">
+            <span>4</span>
+            <strong>¡Listo!</strong>
+            <p>Recibe tu código y confirmación de participación.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="info-card payment-card">
+        <span class="section-tag">Opciones</span>
+        <h2>Métodos de pago</h2>
+        <ul class="payment-list">
+          <li><span>▦</span><div><strong>QR bancario</strong><small>Escanea y paga</small></div></li>
+          <li><span>🏦</span><div><strong>Transferencia</strong><small>Cuenta bancaria</small></div></li>
+          <li><span>📱</span><div><strong>Pago móvil</strong><small>Según disponibilidad</small></div></li>
+          <li><span>₿</span><div><strong>Binance / USDT</strong><small>Red configurada</small></div></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="transparency" id="transparencia">
+      <div>
+        <span class="section-tag light">Transparencia institucional</span>
+        <h2>Tu confianza también forma parte del sorteo</h2>
+        <p>
+          Cada participación, aprobación y resultado queda registrado. El ganador
+          se selecciona únicamente entre números pagados y aprobados.
+        </p>
+      </div>
+      <div class="transparency-points">
+        <span>✓ Registro de participaciones</span>
+        <span>✓ Pagos sujetos a validación</span>
+        <span>✓ Resultado con fecha y hora</span>
+        <span>✓ Historial de ganadores</span>
+      </div>
+    </section>
+
+    <section class="winners-section" id="ganadores">
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">Historias reales</span>
+          <h2>Ganadores anteriores</h2>
+        </div>
+        <a href="#" class="secondary-link">Ver todos →</a>
+      </div>
+
+      <div class="winner-grid">
+        <article class="winner-card">
+          <div class="winner-image">📺</div>
+          <span>Ganador</span>
+          <h3>María José A.</h3>
+          <p>Santa Cruz · Televisor 50"</p>
+          <small>15 JUN 2026</small>
+        </article>
+        <article class="winner-card">
+          <div class="winner-image">💻</div>
+          <span>Ganador</span>
+          <h3>Carlos M.</h3>
+          <p>Cochabamba · Laptop</p>
+          <small>20 MAY 2026</small>
+        </article>
+        <article class="winner-card">
+          <div class="winner-image">📱</div>
+          <span>Ganador</span>
+          <h3>Ana Lucía R.</h3>
+          <p>La Paz · Smartphone</p>
+          <small>10 ABR 2026</small>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="footer-brand">
+      <img src="assets/logo-utopia.png" alt="Fundación Utopía">
+      <p>Inspiramos personas, conectamos comunidades y creamos experiencias que transforman.</p>
+    </div>
+    <div>
+      <strong>Contacto</strong>
+      <a href="https://wa.me/59170000000" target="_blank" rel="noopener">WhatsApp: +591 700 00000</a>
+      <a href="mailto:contacto@fundacionutopia.org">contacto@fundacionutopia.org</a>
+    </div>
+    <div>
+      <strong>Información</strong>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Política de privacidad</a>
+      <a href="admin.html">Panel administrativo</a>
+    </div>
+    <p class="copyright">© 2026 Fundación Utopía. Todos los derechos reservados.</p>
+  </footer>
+
+  <dialog class="participation-modal" id="participationModal">
+    <form method="dialog" class="modal-shell" id="participationForm">
+      <button type="button" class="modal-close" id="closeParticipation" aria-label="Cerrar">×</button>
+
+      <div class="modal-heading">
+        <span class="section-tag">Sorteo activo</span>
+        <h2>Elige tus números</h2>
+        <p>Los números quedarán reservados de manera temporal hasta validar el pago.</p>
+      </div>
+
+      <div class="picker-toolbar">
+        <label>
+          Buscar número
+          <input id="numberSearch" type="number" min="0" placeholder="Ej. 25">
+        </label>
+        <button type="button" class="outline-button" id="searchNumber">Buscar</button>
+        <button type="button" class="outline-button" id="randomNumbers">Elegir 5 al azar</button>
+      </div>
+
+      <div class="number-page-controls">
+        <button type="button" id="previousPage">← Anterior</button>
+        <strong id="pageLabel">Números 0000–0099</strong>
+        <button type="button" id="nextPage">Siguiente →</button>
+      </div>
+
+      <div class="number-grid" id="numberGrid" aria-live="polite"></div>
+
+      <div class="selected-summary">
+        <div>
+          <small>Números seleccionados</small>
+          <div class="selected-chips" id="selectedChips">
+            <span class="empty-selection">Ninguno todavía</span>
+          </div>
+        </div>
+        <strong id="selectionTotal">0 Bs</strong>
+      </div>
+
+      <div class="participant-fields">
+        <label>Nombre completo<input id="participantName" required autocomplete="name"></label>
+        <label>WhatsApp<input id="participantPhone" required autocomplete="tel" placeholder="+591..."></label>
+        <label>Ciudad<input id="participantCity" required autocomplete="address-level2"></label>
+        <label>
+          Método de pago
+          <select id="paymentMethod" required>
+            <option value="">Selecciona</option>
+            <option>QR bancario</option>
+            <option>Transferencia bancaria</option>
+            <option>Pago móvil</option>
+            <option>Binance / USDT</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="terms-check">
+        <input id="acceptTerms" type="checkbox" required>
+        Acepto los términos, condiciones y el tratamiento de mis datos para este sorteo.
+      </label>
+
+      <button class="primary-cta modal-submit" type="submit">Registrar participación</button>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

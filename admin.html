@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | Sorteos Utopía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a href="index.html" class="admin-brand">
+      <img src="assets/logo-utopia.png" alt="Fundación Utopía">
+    </a>
+    <nav>
+      <button class="admin-nav active" data-view="dashboard">Resumen</button>
+      <button class="admin-nav" data-view="raffle">Configuración</button>
+      <button class="admin-nav" data-view="entries">Participantes</button>
+      <button class="admin-nav" data-view="draw">Realizar sorteo</button>
+    </nav>
+    <a class="back-link" href="index.html">← Volver al sitio</a>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <small>Panel administrativo de demostración</small>
+        <h1>Sorteos Utopía</h1>
+      </div>
+      <span class="demo-pill">MODO LOCAL</span>
+    </header>
+
+    <section class="admin-view active" id="view-dashboard">
+      <div class="admin-stat-grid">
+        <article><small>Participaciones</small><strong id="adminEntryCount">0</strong></article>
+        <article><small>Pendientes</small><strong id="adminPendingCount">0</strong></article>
+        <article><small>Aprobadas</small><strong id="adminApprovedCount">0</strong></article>
+        <article><small>Recaudación aprobada</small><strong id="adminRevenue">0 Bs</strong></article>
+      </div>
+
+      <article class="admin-panel">
+        <h2>Estado del sistema</h2>
+        <p>
+          Esta versión funciona con <strong>localStorage</strong> y sirve para probar el diseño,
+          el flujo de participación y la selección del ganador en un solo navegador.
+        </p>
+        <p>
+          Para uso público real se debe conectar a una base de datos compartida, autenticación
+          y almacenamiento de comprobantes.
+        </p>
+      </article>
+    </section>
+
+    <section class="admin-view" id="view-raffle">
+      <article class="admin-panel">
+        <div class="admin-section-heading">
+          <div>
+            <small>Edición del sorteo</small>
+            <h2>Configuración pública</h2>
+          </div>
+          <button class="admin-primary" id="saveConfig">Guardar cambios</button>
+        </div>
+
+        <div class="admin-form-grid">
+          <label>Título del premio<input id="configPrizeTitle"></label>
+          <label>Fecha y hora<input id="configDrawDate" type="datetime-local"></label>
+          <label>Precio por número<input id="configPrice" type="number" min="0" step="0.01"></label>
+          <label>Moneda<input id="configCurrency" maxlength="10"></label>
+          <label>Números totales<input id="configTotalNumbers" type="number" min="1"></label>
+          <label>Números vendidos iniciales<input id="configSoldNumbers" type="number" min="0"></label>
+          <label class="full-field">Descripción<textarea id="configPrizeDescription" rows="4"></textarea></label>
+        </div>
+        <p class="admin-message" id="configMessage"></p>
+      </article>
+    </section>
+
+    <section class="admin-view" id="view-entries">
+      <article class="admin-panel">
+        <div class="admin-section-heading">
+          <div>
+            <small>Validación</small>
+            <h2>Participantes y pagos</h2>
+          </div>
+          <button class="admin-secondary" id="exportEntries">Exportar CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Participante</th>
+                <th>Números</th>
+                <th>Total</th>
+                <th>Método</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="admin-view" id="view-draw">
+      <article class="admin-panel draw-panel">
+        <span class="section-tag">Selección final</span>
+        <h2>Realizar sorteo</h2>
+        <p>Solo participan los números correspondientes a pagos aprobados.</p>
+
+        <div class="draw-machine">
+          <div class="draw-number" id="drawNumber">----</div>
+          <div>
+            <small>Ganador</small>
+            <strong id="drawWinner">Aún no seleccionado</strong>
+            <span id="drawWinnerCode"></span>
+          </div>
+        </div>
+
+        <button class="admin-primary draw-button" id="runDraw">Realizar sorteo ahora</button>
+        <button class="admin-danger" id="resetLocalData">Borrar datos locales de prueba</button>
+        <p class="admin-message" id="drawMessage"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
